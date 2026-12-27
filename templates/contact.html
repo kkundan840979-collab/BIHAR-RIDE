@@ -1,0 +1,333 @@
+
+<style>
+.contact-section {
+    padding: 85px 7%;
+    background: #f4f7f3;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.contact-container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 35px;
+}
+
+/* Left information panel */
+.contact-info {
+    background: linear-gradient(145deg, #102c21, #071a13);
+    color: white;
+    padding: 45px 38px;
+    border-radius: 22px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(10, 40, 27, 0.15);
+}
+
+.contact-info::before {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border: 1px solid rgba(211, 174, 92, 0.25);
+    border-radius: 50%;
+    right: -100px;
+    top: -90px;
+}
+
+.contact-tag {
+    display: inline-block;
+    color: #e4bd6d;
+    border: 1px solid rgba(228, 189, 109, 0.5);
+    padding: 7px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.contact-info h2 {
+    font-size: 34px;
+    line-height: 1.25;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.contact-info h2 span {
+    color: #e4bd6d;
+}
+
+.contact-description {
+    color: #c5d0c9;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.contact-details {
+    display: grid;
+    gap: 15px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 17px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.055);
+    border-radius: 13px;
+    transition: 0.3s ease;
+}
+
+.contact-item:hover {
+    border-color: #d8b46b;
+    transform: translateX(5px);
+    background: rgba(255,255,255,0.09);
+}
+
+.contact-icon {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    border-radius: 12px;
+    background: rgba(228,189,109,0.14);
+    color: #e4bd6d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+}
+
+.contact-item h4 {
+    color: #e4bd6d;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 0 5px;
+}
+
+.contact-item p {
+    color: #fff;
+    font-size: 14px;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Right form panel */
+.contact-form-box {
+    background: #fff;
+    padding: 45px 40px;
+    border-radius: 22px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.07);
+}
+
+.contact-form-box .form-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #263d31;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.contact-form-box input,
+.contact-form-box textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #dce5de;
+    border-radius: 10px;
+    background: #f9fbf9;
+    outline: none;
+    font-size: 14px;
+    margin-bottom: 20px;
+    font-family: inherit;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+.contact-form-box input:focus,
+.contact-form-box textarea:focus {
+    border-color: #198754;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(25,135,84,0.09);
+}
+
+.contact-form-box textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.contact-form-box h3 {
+    font-size: 27px;
+    color: #173c2a;
+    margin: 0 0 10px;
+}
+
+.form-subtitle {
+    color: #78857d;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.contact-submit {
+    width: 100%;
+    border: none;
+    padding: 16px;
+    border-radius: 10px;
+    background: #174c34;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.contact-submit:hover {
+    background: #c49b4f;
+    color: #102c21;
+    transform: translateY(-2px);
+}
+
+.contact-message {
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    background: #e8f5ec;
+    color: #17633a;
+}
+
+@media (max-width: 850px) {
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-info,
+    .contact-form-box {
+        padding: 32px 25px;
+    }
+}
+
+@media (max-width: 480px) {
+    .contact-section {
+        padding: 50px 5%;
+    }
+
+    .contact-info h2 {
+        font-size: 28px;
+    }
+}
+</style>
+
+
+<section class="contact-section">
+
+    <div class="contact-container">
+
+        <!-- Contact Information -->
+        <div class="contact-info">
+
+            <span class="contact-tag">GET IN TOUCH</span>
+
+            <h2>Let's Make Your<br>
+                Journey <span>Easy.</span>
+            </h2>
+
+            <p class="contact-description">
+                Have a travel plan or need a reliable cab?
+                Connect with BIHAR RIDE. Our booking team
+                is here to help make your journey comfortable.
+            </p>
+
+            <div class="contact-details">
+
+                <div class="contact-item">
+                    <div class="contact-icon">👤</div>
+                    <div>
+                        <h4>Contact Person</h4>
+                        <p>BIHAR RIDE Booking Team</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">☎</div>
+                    <div>
+                        <h4>Phone Number</h4>
+                        <p>Contact number will be updated soon</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">✉</div>
+                    <div>
+                        <h4>Email Address</h4>
+                        <p>Email address will be updated soon</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">⌖</div>
+                    <div>
+                        <h4>Office Location</h4>
+                        <p>Aurangabad, Bihar, India</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Contact Form -->
+        <div class="contact-form-box">
+
+            <h3>Send Us a Message</h3>
+
+            <p class="form-subtitle">
+                Fill out the form and share your enquiry with us.
+            </p>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="contact-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST" action="{% url 'contact' %}">
+                {% csrf_token %}
+
+                <label class="form-label">Full Name</label>
+                <input type="text" name="name"
+                       placeholder="Enter your full name" required>
+
+                <label class="form-label">Email Address</label>
+                <input type="email" name="email"
+                       placeholder="Enter your email address" required>
+
+                <label class="form-label">Phone Number</label>
+                <input type="tel" name="phone"
+                       placeholder="Enter your phone number" required>
+
+                <label class="form-label">Subject</label>
+                <input type="text" name="subject"
+                       placeholder="What is your enquiry about?" required>
+
+                <label class="form-label">Your Message</label>
+                <textarea name="message"
+                          placeholder="Write your message here..."
+                          required></textarea>
+
+                <button type="submit" class="contact-submit">
+                    Submit Enquiry &nbsp; →
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>

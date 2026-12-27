@@ -1,0 +1,158 @@
+
+.auth-container {
+    max-width: 450px;
+    margin: 60px auto;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+}
+
+.auth-container h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.auth-container p {
+    text-align: center;
+    margin: 15px 0;
+}
+
+.auth-container .form-group {
+    margin-bottom: 20px;
+}
+
+.auth-container label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.auth-container input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.auth-container button,
+.auth-container .login-btn,
+.auth-container .register-btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background: #198754;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    box-sizing: border-box;
+    margin-top: 15px;
+}
+
+.auth-container a {
+    color: #198754;
+}
+
+:root {
+    --primary: #166534;
+    --secondary: #14532d;
+    --accent: #d97706;
+}
+
+#header {
+    background: #14291f;
+    padding: 18px 30px;
+}
+
+#branding h1,
+#branding h1 a {
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+div.breadcrumbs {
+    background: #e8f5ed;
+    color: #14532d;
+}
+
+.module h2,
+.module caption,
+.inline-group h2 {
+    background: #166534;
+    color: white;
+}
+
+.button,
+input[type=submit],
+input[type=button],
+.submit-row input {
+    background: #166534;
+    border-radius: 7px;
+    padding: 9px 16px;
+    border: none;
+}
+
+.button:hover,
+input[type=submit]:hover {
+    background: #14532d;
+}
+
+#content {
+    padding: 25px;
+}
+
+.module {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#changelist-filter h2 {
+    background: #166534;
+}
+
+a:link,
+a:visited {
+    color: #166534;
+}
+
+.object-tools a {
+    background: #166534;
+    border-radius: 6px;
+}
+
+.object-tools a:hover {
+    background: #14532d;
+}
+
+.hero {
+    min-height: 590px;
+    display: flex;
+    align-items: center;
+
+    background:
+        linear-gradient(90deg, rgba(8,29,18,.75), rgba(8,29,18,.25)),
+        url("/static/img/glanza.jpg");
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    color: white;
+}
+.nav-booking {
+    background: var(--gold);
+    color: var(--green) !important;
+    padding: 10px 19px;
+    border-radius: 5px;
+    font-weight: 700 !important;
+}
+
+.nav-booking:hover {
+    background: white;
+    color: var(--green) !important;
+}

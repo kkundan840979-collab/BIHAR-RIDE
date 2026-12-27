@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+
+{% block title %}Customer Login | BIHAR RIDE{% endblock %}
+
+{% block extra_css %}
+
+.auth-section {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    background: #eef2ed;
+}
+
+.auth-box {
+    width: 100%;
+    max-width: 460px;
+}
+
+.auth-box h2 {
+    text-align: center;
+    color: var(--green);
+    margin-bottom: 8px;
+    font-size: 30px;
+}
+
+.auth-subtitle {
+    text-align: center;
+    color: var(--gray);
+    margin-bottom: 28px;
+}
+
+.auth-box .btn {
+    width: 100%;
+}
+
+.auth-bottom {
+    text-align: center;
+    margin-top: 22px;
+    color: var(--gray);
+    font-size: 14px;
+}
+
+.auth-bottom a {
+    color: var(--green);
+    font-weight: bold;
+}
+
+.auth-error {
+    color: #b42318;
+    background: #fff0ee;
+    padding: 12px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+{% endblock %}
+
+{% block body %}
+
+<section class="auth-section">
+    <div class="auth-box form-box">
+
+        <div style="text-align:center;margin-bottom:20px;">
+            <h1 style="color:var(--green);font-size:27px;">
+                BIHAR <span style="color:var(--gold);">RIDE.</span>
+            </h1>
+            <small style="color:var(--gray);">
+                Your Journey, Our Responsibility.
+            </small>
+        </div>
+
+        <h2>Welcome Back!</h2>
+        <p class="auth-subtitle">Login to your BIHAR RIDE account.</p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="auth-error">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        {% if error %}
+            <div class="auth-error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST" action="{% url 'login' %}">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text"
+                       name="username"
+                       id="username"
+                       class="form-control"
+                       placeholder="Enter your username"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password"
+                       name="password"
+                       id="password"
+                       class="form-control"
+                       placeholder="Enter your password"
+                       required>
+            </div>
+
+            <button type="submit" class="btn btn-green">
+                Login to Account
+            </button>
+
+        </form>
+
+        <div class="auth-bottom">
+            Don't have an account?
+            <a href="{% url 'register' %}">Create Account</a>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

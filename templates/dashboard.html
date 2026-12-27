@@ -1,0 +1,252 @@
+{% extends 'base.html' %}
+
+{% block title %}My Dashboard | BIHAR RIDE{% endblock %}
+
+{% block extra_css %}
+
+.dashboard-header {
+    background: var(--green);
+    color: white;
+    padding: 45px 0;
+}
+
+.dashboard-header h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.dashboard-header p {
+    color: #d6e4d8;
+}
+
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.dashboard-sidebar {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.05);
+}
+
+.profile-circle {
+    height: 75px;
+    width: 75px;
+    background: var(--green);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.dashboard-sidebar h3 {
+    color: var(--green);
+}
+
+.dashboard-menu {
+    list-style: none;
+    margin-top: 25px;
+}
+
+.dashboard-menu li {
+    padding: 13px 0;
+    border-bottom: 1px solid #edf0ec;
+}
+
+.dashboard-menu a {
+    color: var(--gray);
+    font-weight: 600;
+}
+
+.dashboard-menu a:hover {
+    color: var(--green);
+}
+
+.dashboard-main h2 {
+    color: var(--green);
+    margin-bottom: 20px;
+}
+
+.stat-card h3 {
+    color: var(--green);
+    font-size: 27px;
+}
+
+.stat-card p {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+.booking-table-wrapper {
+    overflow-x: auto;
+}
+
+.booking-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+.booking-table th,
+.booking-table td {
+    padding: 15px;
+    border-bottom: 1px solid #e8ece8;
+    text-align: left;
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+.booking-table th {
+    background: var(--green);
+    color: white;
+}
+
+.empty-state {
+    background: white;
+    padding: 35px;
+    text-align: center;
+    border-radius: 10px;
+    color: var(--gray);
+}
+
+@media(max-width:750px) {
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+{% endblock %}
+
+{% block body %}
+
+<!-- Dashboard Header -->
+<section class="dashboard-header">
+    <div class="container">
+        <h1>Welcome, {{ user.first_name|default:user.username }}!</h1>
+        <p>Manage your BIHAR RIDE account and travel information.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+
+            <div class="profile-circle">
+                {{ user.username|first|upper }}
+            </div>
+
+            <h3>{{ user.first_name|default:user.username }}</h3>
+
+            <p style="color:var(--gray);font-size:13px;">
+                {{ user.email }}
+            </p>
+
+            <ul class="dashboard-menu">
+                <li><a href="{% url 'dashboard' %}">My Dashboard</a></li>
+                <li><a href="{% url 'home' %}">Home Page</a></li>
+                <li><a href="{% url 'services' %}">Explore Services</a></li>
+                <li><a href="{% url 'contact' %}">Contact Us</a></li>
+                <li><a href="{% url 'logout' %}">Logout</a></li>
+            </ul>
+
+        </aside>
+
+        <!-- Main Dashboard -->
+        <div class="dashboard-main">
+
+            <h2>Dashboard Overview</h2>
+
+            <div class="grid-3">
+
+                <div class="card stat-card">
+                    <p>Customer Account</p>
+                    <h3>Active</h3>
+                </div>
+
+                <div class="card stat-card">
+                    <p>Member Username</p>
+                    <h3 style="font-size:19px;">
+                        {{ user.username }}
+                    </h3>
+                </div>
+
+                <div class="card stat-card">
+                    <p>Service Location</p>
+                    <h3 style="font-size:19px;">Bihar</h3>
+                </div>
+
+            </div>
+
+            <div style="margin-top:35px;">
+                <h2>My Bookings</h2>
+
+                {% if bookings %}
+                    <div class="booking-table-wrapper">
+                        <table class="booking-table">
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Pickup</th>
+                                    <th>Destination</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for booking in bookings %}
+                                    <tr>
+                                        <td>{{ booking.id }}</td>
+                                        <td>{{ booking.pickup }}</td>
+                                        <td>{{ booking.destination }}</td>
+                                        <td>{{ booking.travel_date }}</td>
+                                        <td>{{ booking.status }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="empty-state">
+                        <h3>No Bookings Yet</h3>
+                        <p>
+                            Your booking history will appear here
+                            when you book your first ride.
+                        </p>
+
+                        <a href="{% url 'contact' %}"
+                           class="btn btn-green"
+                           style="margin-top:20px;">
+                            Enquire About a Ride
+                        </a>
+                    </div>
+                {% endif %}
+
+            </div>
+
+            <div class="card" style="margin-top:30px;">
+                <h2>Need a Ride?</h2>
+                <p style="color:var(--gray);margin-bottom:20px;">
+                    Contact BIHAR RIDE for your next local or outstation journey.
+                </p>
+
+                <a href="{% url 'contact' %}" class="btn btn-green">
+                    Contact Us
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

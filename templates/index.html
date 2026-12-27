@@ -1,0 +1,537 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}BIHAR RIDE | Local & Outstation Cab Service{% endblock %}
+
+{% block extra_css %}
+.hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    position: relative;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8, 29, 18, 0.88) 0%,
+            rgba(8, 29, 18, 0.65) 48%,
+            rgba(8, 29, 18, 0.15) 100%
+        ),
+        url("{% static 'img/glanza.jpg' %}");
+
+    background-position: 60% center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    color: white;
+}
+
+.hero-content {
+    max-width: 680px;
+}
+
+.hero-tag {
+    display: inline-block;
+    color: var(--gold);
+    letter-spacing: 3px;
+    font-weight: bold;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 68px);
+    line-height: 1.12;
+    margin: 20px 0;
+    font-weight: 800;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 550px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.hero-outline {
+    border: 1px solid white;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 5px;
+    font-weight: 700;
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+.hero-outline:hover {
+    background: white;
+    color: var(--green);
+}
+.booking-strip {
+    margin-top: -45px;
+    position: relative;
+    z-index: 2;
+}
+
+.booking-content {
+    background: white;
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 10px 35px rgba(0,0,0,.12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.booking-content h3 { color: var(--green); }
+
+.section { padding: 75px 0; }
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading small {
+    color: #c58b28;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.section-heading h2 {
+    color: var(--green);
+    font-size: 34px;
+    margin: 10px 0;
+}
+
+.section-heading p { color: var(--gray); }
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 22px rgba(0,0,0,.07);
+}
+
+.destination-card {
+    overflow: hidden;
+    padding: 0;
+    transition: .3s;
+}
+
+.destination-card:hover,
+.service-card:hover,
+.local-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0,0,0,.12);
+}
+
+.destination-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.destination-info { padding: 20px; }
+
+.destination-info h3,
+.service-card h3,
+.local-card h3 {
+    color: var(--green);
+    margin-bottom: 10px;
+}
+
+.destination-info p,
+.service-card p,
+.local-card p {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.service-card {
+    padding: 27px;
+    transition: .3s;
+}
+
+.service-icon {
+    font-size: 32px;
+ 
+   margin-bottom: 15px;
+}
+
+.local-section { background: #f0f5ef; }
+
+.local-card {
+    padding: 27px;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #e1e9e1;
+    transition: .3s;
+}
+
+.local-card .icon {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.local-tag {
+    display: inline-block;
+    background: #e5f3e8;
+    color: #166534;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.why-section {
+    background: var(--green);
+    color: white;
+}
+
+.why-section .section-heading h2 { color: white; }
+.why-section .section-heading p { color: #d5e0d7; }
+
+.why-card {
+    background: #204a35;
+    border: 1px solid #3b624b;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.why-card h3 {
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.why-card p {
+    color: #d8e4db;
+    font-size: 14px;
+}
+
+.cta {
+    background: #e9eee8;
+    text-align: center;
+}
+
+.cta h2 {
+    color: var(--green);
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.cta p {
+    color: var(--gray);
+    margin-bottom: 25px;
+}
+
+@media(max-width:850px) {
+    .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width:600px) {
+    .hero {
+    min-height: 550px;
+    background-position: 60% center;
+}
+
+.hero p {
+    font-size: 15px;
+
+}
+
+    .booking-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .grid-3 { grid-template-columns: 1fr; }
+    .section { padding: 55px 0; }
+}
+
+{% endblock %}
+
+
+{% block body %}
+
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+
+            <span class="hero-tag">WELCOME TO BIHAR RIDE</span>
+
+            <h1>
+                Every Journey<br>
+                Deserves a <span>Better Ride.</span>
+            </h1>
+
+            <p>
+                Experience comfortable and convenient local
+                and outstation cab services in Aurangabad, Bihar.
+            </p>
+
+            <div class="hero-actions">
+                <a href="{% url 'book_cab' %}" class="btn">
+                    Book Your Ride →
+                </a>
+
+                <a href="{% url 'services' %}" class="hero-outline">
+                    Explore Services
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<section class="container booking-strip">
+    <div class="booking-content">
+        <div>
+            <h3>Your Regular Travel, Made Easier!</h3>
+            <p>
+                Daily rides, local trips, station pickups and family travel.
+                Contact us for your next journey.
+            </p>
+        </div>
+
+        <a href="{% url 'contact' %}" class="btn btn-green">
+            Enquire Now →
+        </a>
+    </div>
+</section>
+
+
+<section class="section local-section">
+    <div class="container">
+
+        <div class="section-heading">
+            <small>For Our Local Community</small>
+            <h2>Your Everyday Travel Partner</h2>
+            <p>
+                Whether it is a short city ride or an important family journey,
+                BIHAR RIDE is here to make local travel convenient.
+            </p>
+        </div>
+
+        <div class="grid-3">
+
+            <div class="local-card">
+                <div class="icon">🏙️</div>
+                <span class="local-tag">Daily Travel</span>
+                <h3>Everyday City Rides</h3>
+                <p>Convenient transportation for shopping, offices,
+                markets and everyday work around Aurangabad.</p>
+            </div>
+
+            <div class="local-card">
+                <div class="icon">🏥</div>
+                <span class="local-tag">Important Visits</span>
+                <h3>Hospital & Personal Visits</h3>
+                <p>Comfortable travel for hospital appointments,
+                family visits and other important destinations.</p>
+            </div>
+
+            <div class="local-card">
+                <div class="icon">🚉</div>
+                <span class="local-tag">Pickup & Drop</span>
+                <h3>Railway Station Transfers</h3>
+                <p>Plan your station pickup and drop journey
+                without worrying about transportation.</p>
+            </div>
+
+            <div class="local-card">
+                <div class="icon">👨‍👩‍👧</div>
+                <span class="local-tag">Family Travel</span>
+                <h3>Family & Wedding Trips</h3>
+                <p>Travel together for family functions,
+                weddings and special occasions.</p>
+            </div>
+
+            <div class="local-card">
+                <div class="icon">🛍️</div>
+                <span class="local-tag">Local Convenience</span>
+                <h3>Market & Shopping Trips</h3>
+                <p>Make your shopping and local city visits
+                more convenient with a cab.</p>
+            </div>
+
+            <div class="local-card">
+                <div class="icon">📅</div>
+                <span class="local-tag">Regular Customers</span>
+                <h3>Planned Regular Travel</h3>
+                <p>Need a cab frequently? Contact our booking team
+                to discuss your recurring travel requirements.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<section class="section">
+    <div class="container">
+
+        <div class="section-heading">
+            <small>Discover Bihar</small>
+            <h2>Popular Destinations</h2>
+            <p>Explore the beauty, heritage and culture of Bihar with BIHAR RIDE.</p>
+        </div>
+
+        <div class="grid-3">
+
+            <div class="card destination-card">
+                <img src="{% static 'img/sun_temple.jpg' %}" alt="Deo Sun Temple">
+                <div class="destination-info">
+                    <h3>Deo Sun Temple</h3>
+                    <p>Discover the famous Sun Temple and its historical significance.</p>
+                </div>
+            </div>
+
+            <div class="card destination-card">
+                <img src="{% static 'img/umga_temple.jpg' %}" alt="Umga Temple">
+                <div class="destination-info">
+                    <h3>Umga Temple</h3>
+                    <p>Experience the heritage and peaceful surroundings of Umga.</p>
+                </div>
+            </div>
+
+            <div class="card destination-card">
+                <img src="{% static 'img/Rajgir.jpg' %}" alt="Rajgir">
+                <div class="destination-info">
+                    <h3>Rajgir</h3>
+                    <p>Enjoy a memorable journey to this beautiful natural destination.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<section class="section" style="background:#eef2ed;">
+    <div class="container">
+
+        <div class="section-heading">
+            <small>What We Offer</small>
+            <h2>Our Cab Services</h2>
+            <p>Travel solutions designed around your needs.</p>
+        </div>
+
+        <div class="grid-3">
+
+            <div class="card service-card">
+                <div class="service-icon">🚕</div>
+                <h3>Local Taxi</h3>
+                <p>Convenient cab services for everyday city travel.</p>
+            </div>
+
+            <div class="card service-card">
+                <div class="service-icon">🛣️</div>
+                <h3>Outstation Trips</h3>
+                <p>Comfortable long-distance journeys across different cities.</p>
+            </div>
+
+            <div class="card service-card">
+                <div class="service-icon">✈️</div>
+                <h3>Airport Transfers</h3>
+                <p>Convenient airport pickup and drop transportation.</p>
+            </div>
+
+            <div class="card service-card">
+                <div class="service-icon">🚉</div>
+                <h3>Railway Transfers</h3>
+                <p>Convenient transportation to and from railway stations.</p>
+            </div>
+
+            <div class="card service-card">
+                <div class="service-icon">👨‍👩‍👧</div>
+                <h3>Family Trips</h3>
+                <p>Plan comfortable journeys with your loved ones.</p>
+            </div>
+
+            <div class="card service-card">
+                <div class="service-icon">🏛️</div>
+                <h3>Tourist Packages</h3>
+                <p>Explore Bihar's famous cultural and tourist destinations.</p>
+            </div>
+
+        </div>
+
+        <div style="text-align:center; margin-top:30px;">
+            <a href="{% url 'services' %}" class="btn btn-green">
+                View All Services
+            </a>
+        </div>
+    </div>
+</section>
+
+
+<section class="section why-section">
+    <div class="container">
+
+        <div class="section-heading">
+            <small>Our Commitment</small>
+            <h2>Why Choose BIHAR RIDE?</h2>
+            <p>Making every journey more convenient and dependable.</p>
+        </div>
+
+        <div class="grid-3">
+
+            <div class="why-card">
+                <h3>Local Expertise</h3>
+                <p>Focused on Aurangabad and nearby travel requirements.</p>
+            </div>
+
+            <div class="why-card">
+                <h3>Convenient Booking</h3>
+                <p>Simple enquiry process for your transportation needs.</p>
+            </div>
+
+            <div class="why-card">
+                <h3>Customer First</h3>
+                <p>We value customer satisfaction and dependable service.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<section class="section cta">
+    <div class="container">
+
+        <h2>Every Journey Begins With BIHAR RIDE.</h2>
+
+        <p>
+            Your local travel partner in Aurangabad, Bihar.
+            Contact us for your next cab requirement.
+        </p>
+
+        <a href="{% url 'contact' %}" class="btn btn-green">
+            Contact Our Booking Team
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}

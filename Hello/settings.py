@@ -20,13 +20,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 # Production Security Settings
 
-DEBUG = False
+DEBUG = os.environ.get('DEBUG', 'False') == 'True'
 
-SECRET_KEY = 't9kv8hcmn8am$m$rx&%b2csff@%loda-#fd9efs01b1s#7_)gp'
+SECRET_KEY = os.environ.get('SECRET_KEY')
 
-SECURE_SSL_REDIRECT = False
+SECURE_SSL_REDIRECT = True
 
-SECURE_HSTS_SECONDS = 0
+SECURE_HSTS_SECONDS = 31536000
 
 SECURE_HSTS_INCLUDE_SUBDOMAINS = True
 
@@ -45,9 +45,9 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-
-
     'home',
+    'django_extensions',
+
 ]
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -113,7 +113,10 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-
+BIHAR_RIDE_OWNER = {
+    "name": "Kamlesh Thakur",
+    "phone": "9162424820",
+}
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
 
@@ -161,5 +164,5 @@ MAILERS = {
 ALLOWED_HOSTS = [
     '127.0.0.1',
     'localhost',
-    'bihar-ride.onrender.com'
+    'bihar-ride.onrender.com',
 ]

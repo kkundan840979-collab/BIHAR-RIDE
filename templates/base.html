@@ -4,172 +4,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="BIHAR RIDE - Reliable local and outstation cab service in Aurangabad, Bihar.">
 
-    <title>{% block title %}BIHAR RIDE | Premium Cab Service{% endblock %}</title>
+    <title>{% block title %}BIHAR RIDE{% endblock %}</title>
 
     <style>
+        :root {
+            --green: #166534;
+            --dark-green: #14291f;
+            --gold: #d97706;
+            --gray: #64748b;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        :root {
-            --green: #153d2b;
-            --green-light: #24563e;
-            --gold: #d5b66a;
-            --dark: #17221c;
-            --light: #f7f8f5;
-            --white: #ffffff;
-            --gray: #6b756e;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
         body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: var(--light);
-            color: var(--dark);
-            line-height: 1.6;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        img {
-            display: block;
-            max-width: 100%;
-        }
-
-        button, input, select, textarea {
-            font: inherit;
+            font-family: Arial, sans-serif;
+            background: #f7f8f6;
+            color: #26352c;
         }
 
         .container {
-            width: 90%;
+            width: 84%;
             max-width: 1200px;
             margin: auto;
         }
 
-        /* Navigation */
-
-        .navbar {
-            background: var(--green);
-            color: white;
-            padding: 17px 0;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 3px 15px rgba(0,0,0,0.12);
+        a {
+            text-decoration: none;
         }
-
-        .nav-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 25px;
-        }
-
-        .logo {
-            font-size: 25px;
-            font-weight: 800;
-            letter-spacing: 1.5px;
-            color: white;
-            white-space: nowrap;
-        }
-
-        .logo span {
-            color: var(--gold);
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 25px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: #edf2ed;
-            font-size: 14px;
-            font-weight: 600;
-            transition: 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--gold);
-        }
-
-        .nav-booking {
-            background: transparent;
-            border: 1px solid var(--gold);
-            padding: 9px 15px;
-            border-radius: 5px;
-        }
-
-        .nav-btn {
-            background: var(--gold);
-            color: var(--green) !important;
-            padding: 10px 19px;
-            border-radius: 5px;
-        }
-
-        .nav-btn:hover {
-            background: white;
-        }
-
-        /* Common Sections */
-
-        .section {
-            padding: 75px 0;
-        }
-
-        .section-heading {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-        .section-heading small {
-            color: #a27c30;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        .section-heading h2 {
-            color: var(--green);
-            font-size: 34px;
-            margin-top: 8px;
-        }
-
-        .section-heading p {
-            color: var(--gray);
-            max-width: 650px;
-            margin: 10px auto 0;
-        }
-
-        /* Buttons */
 
         .btn {
             display: inline-block;
-            padding: 13px 25px;
             background: var(--gold);
-            color: var(--green);
-            border: none;
+            color: white;
+            padding: 13px 25px;
             border-radius: 5px;
             font-weight: 700;
             transition: 0.3s;
-            cursor: pointer;
         }
 
         .btn:hover {
-            background: white;
-            transform: translateY(-3px);
+            background: #b45309;
         }
 
         .btn-green {
@@ -178,339 +57,14 @@
         }
 
         .btn-green:hover {
-            background: var(--green-light);
-            color: white;
+            background: var(--dark-green);
         }
 
-        /* Cards */
-
-        .card {
-            background: white;
-            border-radius: 12px;
-            padding: 25px;
-            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
-            transition: 0.3s;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 30px rgba(0,0,0,0.10);
-        }
-
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
-        }
-
-        /* Page Banner */
-
-        .page-banner {
-            background:
-                linear-gradient(rgba(12,35,23,0.82), rgba(12,35,23,0.82)),
-                url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=85');
-            background-position: center;
-            background-size: cover;
-            padding: 85px 20px;
-            text-align: center;
-            color: white;
-        }
-
-        .page-banner h1 {
-            font-size: 42px;
-            margin-bottom: 10px;
-        }
-
-        .page-banner p {
-            color: #e5e8e5;
-        }
-
-        /* Forms */
-
-        .form-box {
-            background: white;
-            padding: 35px;
-            border-radius: 12px;
-            box-shadow: 0 8px 35px rgba(0,0,0,0.07);
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group label {
-            display: block;
-            font-weight: 600;
-            margin-bottom: 8px;
-            color: var(--dark);
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 13px 14px;
-            border: 1px solid #dce2dc;
-            border-radius: 6px;
-            outline: none;
-            background: #fbfcfa;
-        }
-
-        .form-control:focus {
-            border-color: var(--green);
-        }
-
-        textarea.form-control {
-            resize: vertical;
-            min-height: 120px;
-        }
-
-        /* Django Messages */
-
-        .messages {
-            padding-top: 15px;
-        }
-
-        .message {
-            padding: 13px 18px;
-            background: #e4f3e7;
-            color: #185b2a;
-            border-radius: 5px;
-            margin-bottom: 10px;
-        }
-
-        .errorlist {
-            color: #b42318;
-            padding-left: 20px;
-            font-size: 13px;
-        }
-
-        /* Footer */
-
-        .footer {
-            background: #102b1e;
-            color: #d8e1d9;
-            padding: 55px 0 20px;
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr;
-            gap: 40px;
-        }
-
-        .footer h3 {
-            color: white;
-            margin-bottom: 15px;
-        }
-
-        .footer p {
-            color: #bdc9bf;
-            margin-bottom: 10px;
-            font-size: 14px;
-        }
-
-        .footer-links {
-            list-style: none;
-        }
-
-        .footer-links li {
-            margin-bottom: 10px;
-            font-size: 14px;
-        }
-
-        .footer-links a:hover {
-            color: var(--gold);
-        }
-
-        .copyright {
-            border-top: 1px solid #365343;
-            margin-top: 35px;
-            padding-top: 20px;
-            text-align: center;
-            color: #aab9ad;
-            font-size: 13px;
-        }
-
-        /* Responsive Design */
-
-        @media (max-width: 850px) {
-            .nav-content {
-                flex-direction: column;
-                gap: 18px;
-            }
-
-            .nav-links {
-                justify-content: center;
-                flex-wrap: wrap;
-                gap: 15px 20px;
-            }
-
-            .grid-3 {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .footer-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 600px) {
-            .navbar {
-                padding: 14px 0;
-            }
-
-            .logo {
-                font-size: 23px;
-            }
-
-            .nav-content {
-                gap: 15px;
-            }
-
-            .nav-links {
-                width: 100%;
-                gap: 12px 16px;
-            }
-
-            .nav-links a {
-                font-size: 13px;
-            }
-
-            .nav-booking,
-            .nav-btn {
-                display: inline-block;
-                padding: 8px 12px;
-            }
-
-            .grid-3,
-            .footer-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .section {
-                padding: 50px 0;
-            }
-
-            .section-heading h2 {
-                font-size: 27px;
-            }
-
-            .page-banner h1 {
-                font-size: 32px;
-            }
-
-            .form-box {
-                padding: 22px;
-            }
-        }
-
-        {% block extra_css %}
-        {% endblock %}
+        {% block extra_css %}{% endblock %}
     </style>
 </head>
 
 <body>
-
-    <!-- Navigation -->
-
-    <nav class="navbar">
-        <div class="container nav-content">
-
-            <a href="{% url 'home' %}" class="logo">
-                BIHAR <span>RIDE.</span>
-            </a>
-
-            <ul class="nav-links">
-                <li><a href="{% url 'home' %}">Home</a></li>
-                <li><a href="{% url 'about' %}">About</a></li>
-                <li><a href="{% url 'services' %}">Services</a></li>
-                <li><a href="{% url 'contact' %}">Contact</a></li>
-
-                <li>
-                    <a href="{% url 'book_cab' %}" class="nav-booking">
-                        BOOK A CAB
-                    </a>
-                </li>
-
-                {% if user.is_authenticated %}
-                    <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
-                    <li><a href="{% url 'logout' %}" class="nav-btn">Logout</a></li>
-                {% else %}
-                    <li><a href="{% url 'login' %}">Login</a></li>
-                    <li><a href="{% url 'register' %}" class="nav-btn">Join Us</a></li>
-                {% endif %}
-            </ul>
-
-        </div>
-    </nav>
-
-    <!-- Django Messages -->
-
-    <div class="container messages">
-        {% if messages %}
-            {% for message in messages %}
-                <div class="message">{{ message }}</div>
-            {% endfor %}
-        {% endif %}
-    </div>
-
-    <!-- Page Content -->
-
-    <main>
-        {% block body %}
-        {% endblock %}
-    </main>
-
-    <!-- Footer -->
-
-    <footer class="footer">
-        <div class="container">
-
-            <div class="footer-grid">
-
-                <div>
-                    <h3>BIHAR <span style="color:#d5b66a;">RIDE.</span></h3>
-
-                    <p>
-                        Your Journey, Our Responsibility.
-                        Providing comfortable and reliable cab
-                        services for Aurangabad, Bihar and beyond.
-                    </p>
-
-                    <p><strong>Location:</strong> Aurangabad, Bihar, India</p>
-                </div>
-
-                <div>
-                    <h3>Quick Links</h3>
-
-                    <ul class="footer-links">
-                        <li><a href="{% url 'home' %}">Home</a></li>
-                        <li><a href="{% url 'about' %}">About Us</a></li>
-                        <li><a href="{% url 'services' %}">Our Services</a></li>
-                        <li><a href="{% url 'contact' %}">Contact</a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h3>Our Services</h3>
-
-                    <ul class="footer-links">
-                        <li>Local Taxi</li>
-                        <li>Outstation Travel</li>
-                        <li>Airport Transfers</li>
-                        <li>Tourist Packages</li>
-                        <li>Family Trips</li>
-                    </ul>
-                </div>
-
-            </div>
-
-            <div class="copyright">
-                © 2026 BIHAR RIDE. All Rights Reserved.
-                | Designed for Aurangabad, Bihar.
-            </div>
-
-        </div>
-    </footer>
-
+    {% block body %}{% endblock %}
 </body>
 </html>

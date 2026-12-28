@@ -116,6 +116,35 @@
     color: var(--gray);
 }
 
+
+.owner-card {
+    margin-top: 30px;
+    padding: 28px;
+    background: var(--dark-green);
+    color: white;
+    border-radius: 12px;
+}
+
+.owner-card h2 {
+    color: #fbbf24;
+    margin-bottom: 15px;
+}
+
+.owner-card p {
+    margin: 10px 0;
+    color: #e2e8f0;
+}
+
+.owner-card .call-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 24px;
+    background: #16a34a;
+    color: white;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
 @media(max-width:750px) {
     .dashboard-layout {
         grid-template-columns: 1fr;
@@ -241,6 +270,17 @@
 
                 <a href="{% url 'contact' %}" class="btn btn-green">
                     Contact Us
+                </a>
+            </div>
+
+
+            <div class="owner-card">
+                <h2>BIHAR RIDE Owner Support</h2>
+                <p><strong>Owner:</strong> Kamlesh Thakur</p>
+                <p><strong>Location:</strong> Aurangabad, Bihar</p>
+                <p><strong>Phone:</strong> +91 91624 24820</p>
+                <a href="tel:9162424820" class="call-btn">
+                    Call Now
                 </a>
             </div>
 

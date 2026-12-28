@@ -1,4 +1,3 @@
-
 from django import forms
 from .models import CabBooking
 
@@ -21,6 +20,7 @@ class CabBookingForm(forms.ModelForm):
             'journey_time',
             'passengers',
             'trip_type',
+            'payment_method',
             'additional_requirements',
         ]
 
@@ -39,7 +39,6 @@ class CabBookingForm(forms.ModelForm):
             }),
 
             'pickup_latitude': forms.HiddenInput(),
-
             'pickup_longitude': forms.HiddenInput(),
 
             'destination': forms.TextInput(attrs={
@@ -47,7 +46,6 @@ class CabBookingForm(forms.ModelForm):
             }),
 
             'destination_latitude': forms.HiddenInput(),
-
             'destination_longitude': forms.HiddenInput(),
 
             'journey_date': forms.DateInput(attrs={
@@ -61,6 +59,10 @@ class CabBookingForm(forms.ModelForm):
             'passengers': forms.NumberInput(attrs={
                 'min': 1,
                 'max': 5,
+            }),
+
+            'payment_method': forms.Select(attrs={
+                'class': 'payment-select',
             }),
 
             'additional_requirements': forms.Textarea(attrs={

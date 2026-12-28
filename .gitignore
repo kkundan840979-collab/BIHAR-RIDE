@@ -1,12 +1,19 @@
-
 venv/
 .venv/
 __pycache__/
 *.py[cod]
 .DS_Store
+
 .env
 *.sqlite3
 staticfiles/
 media/
 
+# SSL certificates and private keys
+*.key
+*.crt
+localhost+2.pem
+localhost+2-key.pem
 
+# Local backups
+dashboard_backup.html
